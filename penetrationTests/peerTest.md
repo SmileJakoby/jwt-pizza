@@ -105,3 +105,11 @@ Test 4 - Failure. The server DID create the user, but the assigned role was dine
 
 Test 5 - Failure. Server DID accept the request, but returned the price as the proper price. 
 
+## Summary of learnings
+Firstly, I learned how unwilling ChatGPT is with helping with cyberattacks. I think this is a good effort made by OpenAI to prevent malicious users, but we all know that these kinds of safeguards will never truly be enough. I just told it that everything would be against localhost:3000. It's just enough to make users second guess themself. 
+
+In addition to this, it really showed how important it is to protect against automated attacks. If you don't at the very least rate limit login requests and give the admin account a meaningful password, every other precaution you make is made impotent. 
+In addition to this, the importance of authorization was also made very clear. A lot of my attacks were trying to find an endpoint that doesn't have proper authorization. 
+I also learned that it is very tempting to give the stack trace back in responses, so that devs can debug easier, but those kinds of things should really be left to logs, not as stuff exposed to anyone that gives a request. A hacker could have very quickly learn about 75% of the file structure of my server just by sending malformed inputs to the backend. 
+One last thing that I learned is how destructive SQL injection can be. You need to be very careful when creating SQL commands. Not just inserts and deletes, but also selects. The attack that I had the most faith in was using an SQL query to get the login credentials for the admin account. Even if all I get is a hashed version of it, that gives me a target that I can do a local brute-force attack against, where I won't be rate limited, until I find the correct one. 
+
